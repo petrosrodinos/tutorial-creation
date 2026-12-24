@@ -1,0 +1,171 @@
+/* The animated scene, its captions and controls. */
+.mono,
+code,
+pre {
+  font-family: 'Red Hat Mono', Consolas, monospace;
+}
+#player {
+  overflow: clip;
+  background: var(--stage);
+  color: #fff;
+  padding-block: 22px 26px;
+}
+#player .head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 6px 24px;
+}
+#player .head p {
+  color: var(--pale);
+}
+#stage {
+  position: relative;
+  clip-path: inset(0 -100vw);
+  aspect-ratio: 480/300;
+  max-height: 50vh;
+  width: 100%;
+  margin-block: 10px 0;
+}
+#stage > svg {
+  overflow: visible; /* backdrops continue to the edges of the window */
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#stage text {
+  font-family: 'Barlow Semi Condensed', Barlow, 'Arial Narrow', sans-serif;
+}
+#stage text.mono {
+  font-family: 'Red Hat Mono', Consolas, monospace;
+}
+#stage > .in {
+  animation: in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+#stage > .out {
+  animation: out 0.5s ease-in forwards;
+}
+@keyframes in {
+  from {
+    transform: translateX(60%);
+    opacity: 0;
+  }
+}
+@keyframes out {
+  to {
+    transform: translateX(-60%);
+    opacity: 0;
+  }
+}
+.at {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.5s,
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.at.pop {
+  transform: scale(0.4);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.at.on {
+  opacity: 1;
+  transform: none;
+}
+.at.gone {
+  opacity: 0;
+  transition-delay: 0s !important;
+}
+.mv {
+  transition: transform cubic-bezier(0.45, 0.05, 0.3, 1);
+}
+.mv.on {
+  transform: translate(var(--x), var(--y));
+}
+#caption {
+  font-size: clamp(18px, 2.1vw, 22px);
+  line-height: 1.45;
+  margin-top: 14px;
+  max-width: none;
+  min-height: 5.8em;
+}
+#caption b {
+  display: block;
+  font:
+    700 20px 'Barlow Semi Condensed',
+    Barlow,
+    sans-serif;
+  color: #ffd21f;
+  margin-bottom: 2px;
+}
+#caption span {
+  color: var(--dim);
+  transition: color 0.3s;
+}
+#caption span.now {
+  color: #fff;
+}
+#controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 12px;
+}
+#play {
+  background: #ffd21f;
+  color: #06205e;
+  border-color: #ffd21f;
+  min-width: 132px;
+  font-size: 19px;
+}
+#dots {
+  display: flex;
+  gap: 6px;
+  flex: 1 1 220px;
+}
+#dots button {
+  flex: 1;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  position: relative;
+}
+#dots button::after {
+  content: '';
+  position: absolute;
+  inset: 18px 0;
+  border-radius: 4px;
+  background: var(--dot);
+}
+#dots button.past::after {
+  background: #fff;
+}
+#dots button[aria-current]::after {
+  background: #ffd21f;
+  inset: 15px 0;
+}
+#player select {
+  background: var(--deep);
+  border: 2px solid #fff;
+  border-radius: 6px;
+  min-height: 44px;
+  padding: 0 8px;
+  color: #fff;
+}
+#status {
+  font-size: 15px;
+  color: var(--pale);
+  margin-top: 8px;
+}
+#status:empty {
+  display: none;
+}
+@media (max-width: 760px) {
+  #player {
+    padding-top: 16px;
+  }
+}

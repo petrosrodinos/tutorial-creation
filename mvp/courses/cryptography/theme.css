@@ -1,0 +1,113 @@
+/* Cryptography: animated drawings and exercise widgets. */
+.flag {
+  border: 1px solid light-dark(#0a1c4a40, #ffffff40);
+}
+.sea {
+  fill: #072a75;
+}
+.sea2 {
+  fill: #05205c;
+}
+.hand {
+  transform: rotate(-60deg);
+  transition: transform 2.2s ease-in-out;
+}
+.hand.on {
+  transform: rotate(90deg);
+}
+.bob {
+  animation: bob 4s ease-in-out infinite alternate;
+}
+.b2 {
+  animation-duration: 5.2s;
+}
+@keyframes bob {
+  from {
+    transform: translateY(-3px) rotate(-0.8deg);
+  }
+  to {
+    transform: translateY(3px) rotate(0.8deg);
+  }
+}
+.spin {
+  animation: spin 1.1s linear infinite alternate;
+}
+@keyframes spin {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0.12);
+  }
+}
+.list {
+  columns: 3 180px;
+  font:
+    500 16px/1.9 'Red Hat Mono',
+    Consolas,
+    monospace;
+}
+.list div {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.list .hit {
+  background: var(--red);
+  color: #fff;
+  padding-inline: 6px;
+}
+.bits {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 56px));
+  gap: 6px;
+}
+.bits > * {
+  min-height: 46px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font:
+    700 21px 'Red Hat Mono',
+    monospace;
+  border: 2px solid var(--ink);
+  border-radius: 5px;
+  background: var(--field);
+  color: var(--ink);
+}
+.bits .hot {
+  background: var(--red);
+  color: #fff;
+  border-color: var(--red);
+}
+.fingerprint {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(32, minmax(0, 1fr));
+  gap: 2px;
+}
+.fingerprint i {
+  aspect-ratio: 1;
+  background: light-dark(#fff, #2a3d73);
+}
+.fingerprint .on {
+  background: var(--blue);
+}
+.fingerprint .flipped {
+  background: var(--red);
+}
+.bars {
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  height: 190px;
+}
+.bars div {
+  flex: 1;
+  background: var(--blue);
+  position: relative;
+  border-radius: 2px 2px 0 0;
+}
+.bars .accent {
+  background: var(--red);
+}

@@ -1,0 +1,161 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./styles/scene.css";
+@import "./styles/courses/cryptography.css";
+@import "./styles/courses/texas-holdem.css";
+
+/* dark: follows the system theme, and the .dark / .light classes can force one. */
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:not(.light, .light *)) {
+      @slot;
+    }
+  }
+}
+
+/* Design tokens: see DESIGN.MD. Colours follow the system theme through light-dark(); .light and .dark force one. */
+
+@theme inline {
+  --font-sans: Barlow, "Segoe UI", sans-serif;
+  --font-display: "Barlow Semi Condensed", Barlow, "Arial Narrow", sans-serif;
+  --font-mono: "Red Hat Mono", Consolas, monospace;
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Tutorial surfaces. A course theme (styles/courses/) overrides the values, never the names. */
+  --color-stage: var(--stage);
+  --color-stage-deep: var(--stage-deep);
+  --color-on-stage: #ffffff;
+  --color-on-stage-soft: var(--on-stage-soft);
+  --color-caption-dim: var(--caption-dim);
+  --color-progress: var(--progress);
+  --color-exercise: var(--exercise);
+  --color-field: var(--field);
+  --color-signal: #ffd21f;
+  --color-on-signal: #06205e;
+  --color-alert: #e0242e;
+  --color-chart: var(--chart);
+  --color-track: var(--track);
+  --color-hover: var(--hover);
+}
+
+:root {
+  color-scheme: light dark;
+  --radius: 6px;
+
+  --background: light-dark(#ffffff, #071433);
+  --foreground: light-dark(#0a1c4a, #eef3ff);
+  --muted-foreground: light-dark(#4a5880, #a9b8de);
+  --border: light-dark(#c9d3ec, #2a3d73);
+  --stage: light-dark(#0b3b9e, #0a2f80);
+  --stage-deep: #06205e;
+  --on-stage-soft: #d5e1ff;
+  --caption-dim: #b9ccfb;
+  --progress: #6f93e6;
+  --exercise: light-dark(#ffd21f, #10265e);
+  --field: light-dark(#ffffff, #071433);
+  --chart: light-dark(#0b3b9e, #8fb2ff);
+  --track: light-dark(#00000022, #ffffff22);
+  --hover: light-dark(#edf2ff, #10265e);
+
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --popover: var(--field);
+  --popover-foreground: var(--foreground);
+  --primary: var(--stage);
+  --primary-foreground: #ffffff;
+  --secondary: var(--hover);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--hover);
+  --accent: var(--hover);
+  --accent-foreground: var(--foreground);
+  --destructive: #e0242e;
+  --input: var(--foreground);
+  --ring: #e0242e;
+  --sidebar: var(--background);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--stage);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--hover);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+:root.light {
+  color-scheme: light;
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+/* The page width used by every tutorial section. */
+@utility page-container {
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-inline: max(16px, 3vw);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    min-width: 0;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-size: 17px;
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    line-height: 1.08;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-alert);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

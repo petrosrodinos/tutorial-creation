@@ -1,0 +1,41 @@
+/* Texas Hold'em: green felt tokens, and the card and table drawings. Applied while a poker lesson is open. */
+
+:root[data-course="texas-holdem"] {
+  --background: light-dark(#ffffff, #051c16);
+  --foreground: light-dark(#0a2a22, #eafaf3);
+  --muted-foreground: light-dark(#41655a, #a3cbbd);
+  --border: light-dark(#c0dcd1, #245747);
+  --stage: light-dark(#0b6149, #0a4e3b);
+  --stage-deep: #062b23;
+  --on-stage-soft: #d3f0e3;
+  --caption-dim: #a5d6c2;
+  --progress: #4d9f86;
+  --exercise: light-dark(#ffd21f, #0b3a2d);
+  --field: light-dark(#ffffff, #051c16);
+  --chart: light-dark(#0b6149, #7fd0b3);
+  --hover: light-dark(#e4f4ed, #0d3a2d);
+}
+
+/* The home page shows every course at once, so each card carries its own stage colour. */
+[data-course-card="texas-holdem"] {
+  --stage: light-dark(#0b6149, #0a4e3b);
+  --stage-deep: #062b23;
+  --on-stage-soft: #d3f0e3;
+}
+
+@layer components {
+  .card-icon text,
+  .playing-card text,
+  .poker-table text {
+    font-family: var(--font-display);
+  }
+  .scene-stage .wipe {
+    transform: scaleX(0);
+    transform-box: fill-box;
+    transform-origin: left;
+    transition: transform 7s linear;
+  }
+  .scene-stage .wipe.on {
+    transform: none;
+  }
+}

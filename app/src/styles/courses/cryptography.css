@@ -1,0 +1,47 @@
+/* Cryptography: keeps the default navy and yellow tokens, and animates its drawings. */
+
+@layer components {
+  .flag {
+    border: 1px solid light-dark(#0a1c4a40, #ffffff40);
+  }
+  .sea {
+    fill: #072a75;
+  }
+  .sea2 {
+    fill: #05205c;
+  }
+  .hand {
+    transform: rotate(-60deg);
+    transition: transform 2.2s ease-in-out;
+  }
+  .hand.on {
+    transform: rotate(90deg);
+  }
+  .bob {
+    animation: bob 4s ease-in-out infinite alternate;
+  }
+  .b2 {
+    animation-duration: 5.2s;
+  }
+  .spin {
+    animation: spin 1.1s linear infinite alternate;
+  }
+}
+
+@keyframes bob {
+  from {
+    transform: translateY(-3px) rotate(-0.8deg);
+  }
+  to {
+    transform: translateY(3px) rotate(0.8deg);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0.12);
+  }
+}

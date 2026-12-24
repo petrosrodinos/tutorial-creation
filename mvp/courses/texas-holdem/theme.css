@@ -1,0 +1,67 @@
+/* Texas Hold'em: green felt colours, cards and the table. */
+[data-course='texas-holdem'] {
+  --stage: light-dark(#0b6149, #0a4e3b);
+  --deep: #062b23;
+  --pale: #d3f0e3;
+  --dim: #a5d6c2;
+  --dot: #4d9f86;
+  --blue: light-dark(#0b6149, #7fd0b3);
+  --hover: light-dark(#e4f4ed, #0d3a2d);
+}
+body[data-course='texas-holdem'] {
+  --bg: light-dark(#fff, #051c16);
+  --ink: light-dark(#0a2a22, #eafaf3);
+  --soft: light-dark(#41655a, #a3cbbd);
+  --line: light-dark(#c0dcd1, #245747);
+  --exercise: light-dark(#ffd21f, #0b3a2d);
+  --field: light-dark(#fff, #051c16);
+}
+#stage .wipe {
+  transform: scaleX(0);
+  transform-box: fill-box;
+  transform-origin: left;
+  transition: transform 7s linear;
+}
+#stage .wipe.on {
+  transform: none;
+}
+.card-icon text,
+.playing-card text,
+.poker-table text {
+  font-family: 'Barlow Semi Condensed', Barlow, 'Arial Narrow', sans-serif;
+}
+.cards {
+  display: flex;
+  gap: 6px;
+}
+.playing-card {
+  display: block;
+  width: 62px;
+  max-width: 100%;
+  flex: 0 1 62px;
+}
+.card-button {
+  padding: 0;
+  border: 0;
+  min-height: 0;
+  flex: 0 1 62px;
+  border-radius: 7px;
+  transition: transform 0.15s;
+}
+.card-button .playing-card {
+  width: 100%;
+}
+.card-button[aria-pressed='true'] {
+  transform: translateY(-8px);
+  outline: 4px solid var(--red);
+  outline-offset: 1px;
+}
+.card-button:focus-visible {
+  box-shadow: 0 0 0 7px var(--ink);
+}
+.poker-table {
+  background: var(--stage);
+  border-radius: 8px;
+  width: 100%;
+  max-height: 330px;
+}

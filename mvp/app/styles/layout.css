@@ -1,0 +1,155 @@
+/* Header, lesson menu, side panel, quiz and footer. */
+header .container {
+  padding-block: 16px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+header p {
+  color: var(--soft);
+  max-width: none;
+}
+header a {
+  color: inherit;
+  font-weight: 600;
+  padding-block: 10px;
+}
+nav {
+  display: grid;
+  grid-template-columns: repeat(var(--lesson-count, 8), minmax(0, 1fr));
+  gap: 8px;
+  padding-bottom: 18px;
+}
+nav a {
+  color: inherit;
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 600;
+  padding: 6px;
+  border-radius: 6px;
+}
+nav a:hover {
+  background: var(--hover);
+}
+nav a[aria-current] {
+  background: var(--stage);
+  color: #fff;
+}
+nav svg {
+  display: block;
+  height: 46px;
+  max-width: 100%;
+  margin-bottom: 6px;
+}
+nav small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+}
+header nav.container {
+  display: grid;
+  align-items: start;
+  padding-block: 0 18px;
+}
+#extras .container {
+  padding-block: 38px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 36px 52px;
+  align-items: start;
+}
+pre {
+  margin: 14px 0;
+  padding: 16px;
+  background: var(--deep);
+  color: #fff;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+fieldset {
+  border: 0;
+  margin: 14px 0 24px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+legend {
+  font-weight: 600;
+  padding: 0 0 8px;
+  font-size: 18px;
+}
+fieldset button {
+  text-align: start;
+  border-color: var(--line);
+  font-weight: 500;
+}
+fieldset .ok {
+  background: #ffd21f;
+  color: #06205e;
+  border-color: #ffd21f;
+  font-weight: 700;
+}
+fieldset .no {
+  background: var(--red);
+  color: #fff;
+  border-color: var(--red);
+}
+footer {
+  background: var(--stage);
+  color: #fff;
+  padding-block: 28px;
+}
+footer .container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  align-items: center;
+  justify-content: space-between;
+}
+footer a {
+  color: #fff;
+}
+footer button {
+  background: #ffd21f;
+  color: #06205e;
+  border-color: #ffd21f;
+  font-size: 19px;
+}
+footer small {
+  font-size: 14px;
+  color: var(--pale);
+  flex: 1 1 100%;
+}
+dl {
+  margin: 16px 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+dt,
+dd {
+  margin: 0;
+  padding: 9px 14px 9px 0;
+  border-top: 1px solid var(--line);
+}
+dt {
+  font-weight: 700;
+}
+@media (max-width: 760px) {
+  nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  nav svg {
+    height: 36px;
+  }
+}
+#side-panel p {
+  margin-top: 10px;
+}
+#quiz {
+  margin-top: 12px;
+}
